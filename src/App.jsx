@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { GREETING, MAX_MESSAGE_LENGTH, findReply } from './demoData.js'
 import { useFaqs } from './useFaqs.js'
+import Snow from './Snow.jsx'
+import Celebration from './Celebration.jsx'
 import './App.css'
 
 let nextId = 1
@@ -18,6 +20,8 @@ function App() {
   const [draft, setDraft] = useState('')
   const { faqs, source } = useFaqs()
   const listRef = useRef(null)
+  const [celebration, setCelebration] = useState(0)
+  const endCelebration = useCallback(() => setCelebration(0), [])
 
   useEffect(() => {
     const list = listRef.current
@@ -37,10 +41,15 @@ function App() {
 
   function handleSubmit(event) {
     event.preventDefault()
+    if (!draft.trim()) return
     send(draft)
+    setCelebration(Date.now())
   }
 
   return (
+    <>
+    <Snow />
+    <Celebration runId={celebration} onDone={endCelebration} />
     <div className="page">
       <header className="header">
         <span className="logo">Sahaay</span>
@@ -101,6 +110,7 @@ function App() {
         All names, orders and answers on this page are made up for teaching.
       </footer>
     </div>
+    </>
   )
 }
 
