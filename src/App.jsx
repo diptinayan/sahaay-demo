@@ -3,6 +3,7 @@ import { GREETING, MAX_MESSAGE_LENGTH, findReply } from './demoData.js'
 import { useFaqs } from './useFaqs.js'
 import Snow from './Snow.jsx'
 import Celebration from './Celebration.jsx'
+import Bonfire from './Bonfire.jsx'
 import './App.css'
 
 let nextId = 1
@@ -61,7 +62,7 @@ function App() {
 
       <main>
         <section className="hero">
-          <h1>Help when you need it</h1>
+          <h1>Warm help on cold nights</h1>
           <p>
             Sahaay is a customer-support demo for a fictional online store. Pick a
             common question or type your own.
@@ -105,6 +106,8 @@ function App() {
           </form>
         </section>
       </main>
+
+      <Bonfire />
 
       <footer className="footer">
         All names, orders and answers on this page are made up for teaching.

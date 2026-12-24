@@ -20,19 +20,19 @@ export default function Snow() {
     resize()
     window.addEventListener('resize', resize)
 
-    const flakes = Array.from({ length: 90 }, () => ({
+    const flakes = Array.from({ length: 170 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1 + Math.random() * 3,
+      r: 1.5 + Math.random() * 3.5,
       speed: 0.4 + Math.random() * 1.2,
       drift: Math.random() * Math.PI * 2,
     }))
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = 'rgba(150, 185, 230, 0.85)'
-      ctx.shadowColor = 'rgba(150, 180, 220, 0.8)'
-      ctx.shadowBlur = 4
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)'
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.9)'
+      ctx.shadowBlur = 6
       for (const f of flakes) {
         f.y += f.speed
         f.drift += 0.01
